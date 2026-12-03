@@ -1,0 +1,165 @@
+:root {
+  --bg: #f7f5f0;
+  --ink: #1f2328;
+  --muted: #6b7078;
+  --border: #cfcac0;
+  --border-active: #8a867d;
+  --tile-empty: #ffffff;
+  --correct: #3f8f5b;
+  --present: #d4a72c;
+  --absent: #6d717a;
+  --key: #dcd8cf;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #17191c;
+    --ink: #eceae4;
+    --muted: #9a9ea6;
+    --border: #3a3e44;
+    --border-active: #7b808a;
+    --tile-empty: #1d2024;
+    --correct: #3f8f5b;
+    --present: #b8912a;
+    --absent: #3b3f46;
+    --key: #4a4f57;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; background: var(--bg); color: var(--ink); }
+
+body {
+  font-family: 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+  min-height: 100vh;
+}
+
+.app {
+  max-width: 500px;
+  margin: 0 auto;
+  padding: 20px 12px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+header { text-align: center; }
+h1 { margin: 0; font-size: 2.2rem; letter-spacing: 0.04em; font-family: Georgia, 'Times New Roman', serif; }
+.sub { margin: 4px 0 0; color: var(--muted); font-size: 0.9rem; }
+
+.toast-slot { height: 44px; display: flex; align-items: center; }
+.toast {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 8px 14px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* ---------- Board ---------- */
+.board { display: grid; gap: 6px; margin-bottom: 24px; }
+.row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+
+.tile {
+  width: clamp(48px, 14vw, 62px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  font-size: clamp(1.5rem, 6vw, 2rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  background: var(--tile-empty);
+  border: 2px solid var(--border);
+}
+
+.tile.filled { border-color: var(--border-active); animation: pop 0.1s ease-out; }
+
+/* Status classes — driven by the evaluation matrix */
+.tile.correct { background: var(--correct); border-color: var(--correct); color: #fff; }
+.tile.present { background: var(--present); border-color: var(--present); color: #fff; }
+.tile.absent  { background: var(--absent);  border-color: var(--absent);  color: #fff; }
+
+.tile.reveal { animation: flip 0.5s ease both; }
+
+.row.shake { animation: shake 0.4s; }
+
+@keyframes pop { 50% { transform: scale(1.08); } }
+@keyframes flip {
+  0%   { transform: rotateX(0); }
+  50%  { transform: rotateX(90deg); }
+  100% { transform: rotateX(0); }
+}
+@keyframes shake {
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+/* ---------- Keyboard ---------- */
+.keyboard { display: grid; gap: 8px; width: 100%; }
+.keyboard-row { display: flex; justify-content: center; gap: 6px; }
+
+.key {
+  flex: 1 1 0;
+  max-width: 44px;
+  height: 56px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--key);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  padding: 0;
+}
+.key.wide { flex: 1.6 1 0; max-width: 66px; font-size: 0.75rem; }
+.key:hover { filter: brightness(0.94); }
+.key:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+.key.correct { background: var(--correct); color: #fff; }
+.key.present { background: var(--present); color: #fff; }
+.key.absent  { background: var(--absent);  color: #fff; }
+
+/* ---------- Modal ---------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.modal {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 28px 32px;
+  text-align: center;
+  min-width: 280px;
+}
+.modal h2 { margin: 0 0 12px; font-family: Georgia, serif; }
+.modal p { margin: 4px 0; color: var(--muted); }
+.modal .solution {
+  color: var(--ink);
+  font-size: 2rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  margin: 6px 0 4px;
+}
+.primary {
+  margin-top: 18px;
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--correct);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile, .row { animation: none !important; }
+}
